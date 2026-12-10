@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b1b">
+  <title>山河十三州 · 群雄逐鹿</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main id="battlefield" aria-label="山河战略沙盘">
+    <canvas id="game-canvas" tabindex="0" aria-label="战略地图，可使用方向键平移、加减键缩放。点击城池或军阵查看详情。"></canvas>
+    <div id="world-labels"></div>
+    <div class="scene-vignette" aria-hidden="true"></div>
+  </main>
+
+  <header id="hud-topbar">
+    <div class="game-brand">
+      <span class="brand-seal" data-icon="seal"></span>
+      <div><h1>山河十三州</h1><p>建安十三年 · 群雄逐鹿</p></div>
+    </div>
+    <div class="resource-bar" aria-label="我方资源">
+      <div class="faction-mark" id="hud-faction-name">刘备 · 蜀</div>
+      <div class="hud-item"><span data-icon="coin"></span><div><span class="label">府库</span><strong class="val" id="hud-gold">—</strong></div></div>
+      <div class="hud-item"><span data-icon="grain"></span><div><span class="label">兵粮</span><strong class="val" id="hud-food">—</strong></div></div>
+      <div class="hud-item"><span data-icon="army"></span><div><span class="label">总兵</span><strong class="val" id="hud-soldiers">—</strong></div></div>
+      <div class="hud-item"><span data-icon="city"></span><div><span class="label">城池</span><strong class="val" id="hud-cities">—</strong></div></div>
+    </div>
+    <div class="time-display"><span id="hud-time">208年 十月 上旬</span><span id="hud-phase">战略研判</span></div>
+  </header>
+
+  <nav id="command-dock" aria-label="军令台">
+    <span class="dock-title">令台</span>
+    <button class="command-item" onclick="window.ui.openDispatchModal()"><span data-icon="sword"></span><span>出征</span></button>
+    <button class="command-item" onclick="window.ui.openOverseerModal()"><span data-icon="scroll"></span><span>内政</span></button>
+    <button class="command-item" onclick="window.ui.openAutomationModal()"><span data-icon="seal"></span><span>托管</span></button>
+    <button class="command-item" onclick="window.ui.openRosterModal()"><span data-icon="army"></span><span>名将</span></button>
+    <button class="command-item" onclick="window.ui.openProposalModal()"><span data-icon="fan"></span><span>军师</span></button>
+    <button class="command-item" onclick="window.ui.openFactionsModal()"><span data-icon="flag"></span><span>势力</span></button>
+    <button class="command-item" onclick="window.ui.openHelpModal()"><span data-icon="book"></span><span>指南</span></button>
+  </nav>
+
+  <section id="map-tools" aria-label="地图视角与图层">
+    <div class="segmented" aria-label="镜头视角">
+      <button id="view-overview" aria-pressed="false" onclick="window.ui.setView('overview')"><span data-icon="overview"></span>俯瞰</button>
+      <button id="view-battle" aria-pressed="true" onclick="window.ui.setView('battle')"><span data-icon="battle"></span>临阵</button>
+    </div>
+    <div class="segmented" aria-label="地图图层">
+      <button id="layer-terrain" aria-pressed="true" onclick="window.ui.setLayer(false)"><span data-icon="terrain"></span>地形</button>
+      <button id="layer-territory" aria-pressed="false" onclick="window.ui.setLayer(true)"><span data-icon="flag"></span>势力</button>
+    </div>
+    <button class="tool-button" onclick="window.ui.locateJiangling()"><span data-icon="locate"></span>江陵</button>
+  </section>
+
+  <aside id="inspector-panel" aria-label="当前选中对象"></aside>
+
+  <aside id="log-stream-wrap" aria-label="军情记录">
+    <div class="log-heading"><h2><span data-icon="scroll"></span>军情</h2><button id="log-toggle" aria-expanded="true" aria-controls="log-stream" onclick="window.ui.toggleLog()">收起</button></div>
+    <div id="log-stream"></div>
+  </aside>
+
+  <footer id="camera-hints"><span>左键拖移</span><span>右键旋转</span><span>滚轮远近</span><span><kbd>空格</kbd> 暂停</span></footer>
+
+  <section id="advance-controls" aria-label="战局推进">
+    <div class="advance-meta"><span id="advance-status">运筹帷幄，静候军令</span><button class="sound-button" id="btn-sound" aria-label="静音" aria-pressed="false" onclick="window.ui.toggleSound()"><span data-icon="volume"></span></button></div>
+    <div class="advance-row"><button id="btn-play-toggle" class="advance-button" onclick="window.ui.togglePlay()"><span data-icon="play"></span><span>推进战局</span><kbd>空格</kbd></button><div class="speed-controls" aria-label="推进速度"><button data-speed="1" aria-pressed="true" onclick="window.ui.setSpeed(1)">一倍</button><button data-speed="2" aria-pressed="false" onclick="window.ui.setSpeed(2)">二倍</button><button data-speed="3" aria-pressed="false" onclick="window.ui.setSpeed(3)">三倍</button></div></div>
+  </section>
+  <div class="sandbox-note">架空战略沙盘 · 非历史还原</div>
+  <dialog id="modal-wrapper" aria-labelledby="modal-title"></dialog>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
